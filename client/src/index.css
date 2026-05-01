@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+}
+
+h1,
+h2 {
+  text-align: center;
+}
+
+main {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+}
+
+header {
+  width: 30%;
+  display: flex;
+  justify-content: space-between;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+button.title-edit {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  appearance: none;
+  width: 100%;
+}
+
+table {
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  padding: 0;
+}
+
+table input[type='text'] {
+  width: 100%;
+}
+
+.todo-status {
+  width: 5em;
+}
+
+.todo-creation {
+  width: 15em;
+}
+
+.todo-title {
+  width: 50%;
+}
+
+tr {
+  max-width: 10%;
+}
+
+form {
+  display: inline-block;
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+th,
+td {
+  padding: 10px 12px;
+}

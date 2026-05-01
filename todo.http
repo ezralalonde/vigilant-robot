@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:5000/api
+@email = test@example.org
+@password = Password123!
+
+###
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+# @name register
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+# @name list
+GET {{baseUrl}}/todos
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+# @name createNew
+POST {{baseUrl}}/todos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "title": "My first todo",
+  "isComplete": false
+}
+
+###
+# @name updateAllFieldsPatch
+PATCH {{baseUrl}}/todos/{{createNew.response.body.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "title": "My newly updated todo - from PATCH",
+  "isComplete": true
+}
+
+
+###
+# @name updateStatusOnly
+PATCH {{baseUrl}}/todos/{{createNew.response.body.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "isComplete": false
+}
+
+###
+# @name updateTitleOnly
+PATCH {{baseUrl}}/todos/{{createNew.response.body.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "title": "My newly updated todo (PATCH!)"
+}
+
+###
+# @name deleteNew
+DELETE {{baseUrl}}/todos/{{createNew.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+# @name deleteOldest
+DELETE {{baseUrl}}/todos/{{list.response.body.$[0].id}}
+Authorization: Bearer {{login.response.body.accessToken}}

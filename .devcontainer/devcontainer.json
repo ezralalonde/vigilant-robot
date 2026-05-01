@@ -1,0 +1,10 @@
+{
+  "name": "Todo Backend - Function Health",
+  "image": "mcr.microsoft.com/devcontainers/dotnet",
+  "forwardPorts": [5000, 5173],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+}
