@@ -122,6 +122,7 @@ Features required for a "Production" MVP:
 4. Tests. When I break something, I want to know _before_ launch.
 5. Search and Filtering. However long this took, it saved in testing time.
 6. Optimistic Updates. Not a big fan of latency, even on localhost.
+7. Basic keyboard use: cancelling edits with ESC, typing and pressing ENTER to create new todos.
 7. Inline editing of the titles.
 8. Okay-to-Good error handling, validation, response codes, etc.
 9. Static build of frontend, served from backend, means no CORS needed in prod?
